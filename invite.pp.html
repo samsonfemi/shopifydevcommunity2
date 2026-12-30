@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partner invitation</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at bottom,#ccf7df,transparent 70%),#f5fcf8;color:#103b2b;font:16px Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;background-image:linear-gradient(#13854a0a 1px,transparent 1px),linear-gradient(90deg,#13854a0a 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+main{position:relative;width:min(448px,92vw);padding:38px min(10vw,48px) 46px;text-align:center;background:white;border:1px solid #dfeee5;border-radius:28px;box-shadow:0 22px 64px #115e3612,0 4px 10px #115e3606}
+h1{font-size:clamp(22px,6vw,31px);letter-spacing:-1.2px;margin:17px 0 10px}
+p{color:#61746b;line-height:1.5;margin:0;font-size:15px}
+label{display:flex;gap:3%;position:relative;margin:30px 0 24px}
+span{flex:1;border:1.5px solid #d2dfd8;border-radius:13px;background:#fbfdfc;line-height:clamp(48px,14vw,68px);font-size:28px;font-weight:bold}
+input{position:absolute;inset:0;width:100%;opacity:0;cursor:text;font-size:18px}
+label:focus-within .active{border-color:#019658;box-shadow:0 0 0 3px #dbf8ea;background:white}
+button,a{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:none;background:#00884e;color:white;border-radius:13px;height:54px;font:bold 16px Arial;cursor:pointer;text-decoration:none}
+button:hover,a:hover{background:#006f40}
+#error:not(:empty){margin:-11px 0 16px;color:#ac3434;font-size:14px}
+a{margin-top:24px}
+main:has(section:not([hidden])){padding:26px min(6vw,28px);width:min(414px,94vw);text-align:left;color:#202c29;overflow-wrap:anywhere}
+main:has(section:not([hidden]))>svg{display:none}
+header,.person{display:flex;align-items:center;gap:12px}
+header{border-bottom:1px solid #e7eeea;padding-bottom:16px;font-weight:bold;color:#076645;justify-content:space-between}
+#identifier{font:12px Arial;background:#e7faf0;color:#067344;padding:4px 9px;border-radius:20px}
+section h1{font-size:20px;letter-spacing:-.5px;margin:22px 0 5px}
+section p{font-size:13px}
+#note{background:#eff6ff;color:#214da0;border-left:3px solid #4687ff;padding:12px;border-radius:9px;margin:15px 0}
+#avatar{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#449aff,#6157ea);color:white;font:bold 20px Arial}
+h2{font-size:17px;margin:0}
+#identifier{display:inline-block;margin-top:5px;background:#eef5ff;color:#2352ac}
+.person{margin-bottom:24px}
+#portfolio,#instagram{height:44px;margin-top:10px;background:#eff9f4;color:#076645;font-size:14px}
+#portfolio:hover,#instagram:hover{background:#daf6e7}
+#mail{display:block}
+#chat{background:linear-gradient(105deg,#07974d,#088675);font-size:14px;height:46px;margin:0}
+#mail,footer a{background:none;color:#52665e;font:13px Arial;margin:12px auto 0;height:auto;text-align:center}
+footer{margin-top:22px;border-top:1px solid #e7eeea;padding-top:5px}
+footer a{color:#007746}
+.score{display:flex;align-items:center;justify-content:space-between;background:#eff9f4;color:#076645;font-size:14px;padding:12px 15px;border-radius:12px;margin-bottom:16px}#score{font-size:19px}#mail{color:#076645;text-decoration:underline;text-underline-offset:3px}
+section a[hidden]{display:none}
+</style>
+<main>
+<svg width="152" height="112" viewBox="0 0 152 112" aria-hidden="true">
+<defs><linearGradient id="g" x2=".3" y2="1"><stop stop-color="#55df99"/><stop offset="1" stop-color="#009656"/></linearGradient></defs>
+<circle cx="76" cy="56" r="55" fill="#e7fbef"/>
+<path fill="#25ba76" d="M19 21q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9M132 57q1 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7"/>
+<g transform="rotate(-7 76 56)">
+<path fill="#007847" d="M32 45L70 15Q76 10 82 15L120 45V89H32Z"/>
+<rect x="42" y="26" width="68" height="56" rx="7" fill="white" stroke="#b7ebce"/>
+<circle cx="76" cy="47" r="12" fill="#00a961"/>
+<path d="M71 47l4 4 7-8" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path fill="url(#g)" d="M32 45L76 72 120 45V88Q120 96 112 96H40Q32 96 32 88Z"/>
+<path fill="#009653" d="M34 93L70 67Q76 63 82 67L118 93Q116 96 112 96H40Q36 96 34 93"/>
+</g></svg>
+<form novalidate>
+<h1>Enter your invite code</h1>
+<p>Use your 5-digit code to find your partner.</p>
+<label><input aria-label="Invite code" aria-describedby="error" inputmode="numeric" autocomplete="one-time-code" maxlength="5"><span></span><span></span><span></span><span></span><span></span></label>
+<p id="error" role="alert"></p>
+<button>Submit <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
+</form>
+<section hidden>
+<header>Partner Directory</header>
+<h1>Specialist Contact</h1>
+<p>Your assigned specialist’s contact details are below.</p>
+<p id="note">Contact your specialist by WhatsApp or email.</p>
+<div class="person"><div id="avatar"></div><div><h2></h2><p id="role"></p><div id="identifier"></div></div></div>
+<div class="score">Sample success score <strong id="score"></strong></div>
+<a id="chat" target="_blank" rel="noopener noreferrer"></a>
+<a id="portfolio" target="_blank" rel="noopener noreferrer">View portfolio ↗</a>
+<a id="instagram" target="_blank" rel="noopener noreferrer">View Instagram ↗</a>
+<a id="mail"></a>
+<footer><a href="#">Enter another code</a></footer>
+</section>
+</main>
+<script>
+const partners=[
+ {sampleScore:92,code:'97844',id:'victor-jaiye',name:'Victor Jaiye',role:'Specialist',partner:'4955523',whatsapp:'https://wa.me/message/JH6WTGLDWE6QA1',email:'Viktohjaiye@gmail.com',portfolio:'https://www.jovaasdigitalnex.com/',instagram:'https://www.instagram.com/jovaasdigitalnex/'},
+ {sampleScore:91,code:'43326',id:'joseph-samuel',name:'Joseph Samuel',role:'Specialist',partner:'8944432',whatsapp:'https://wa.me/message/SSAX3QFR7A4FL1',email:'samueljoseph.ecommerce@gmail.com'},
+ {sampleScore:94,code:'47328',id:'ibrahim-ishmael',name:'Ibrahim Ishmael',role:'Ibrahim Ishmael | Sales Funnel Consultant',partner:'14389367',phone:'2349110409251',email:'ibrahimismaila.neo@gmail.com',portfolio:'https://ibrahimishmael.lovable.app/'},
+ {sampleScore:93,code:'27361',id:'ismaila-mubarak',name:'Ismaila Mubarak',role:'kores digitals',partner:'01836145',phone:'2347038268913',email:'officialkoresdigitals@gmail.com',portfolio:'https://koresdigitals.online/'},
+ {sampleScore:97,code:'56085',id:'samson-femi',name:'Samson Femi',role:'Specialist',partner:'4402373',phone:'13434593913',email:'officialsamsonolorunfemi.pt@gmail.com',portfolio:'https://developersamsonfemi.com/'},
+ {sampleScore:95,code:'64115',id:'hbee-digitals',name:'Hbee Digitals',role:'Specialist',partner:'5015963',phone:'2348153153827',email:'habeeb@hbeedigitals.com',portfolio:'https://hbeedigitals.com/'}
+]
+const form=document.querySelector('form'),input=form.querySelector('input'),error=document.querySelector('#error'),profile=document.querySelector('section')
+function draw(){
+ document.querySelectorAll('span').forEach((box,i)=>{
+ box.textContent=input.value[i]||'\u00a0'
+ box.classList.toggle('active',i===Math.min(input.value.length,4))
+ })
+}
+input.oninput=()=>{
+ input.value=input.value.replace(/\D/g,'')
+ error.textContent=''
+ draw()
+}
+input.onclick=()=>input.setSelectionRange(input.value.length,input.value.length)
+form.onsubmit=e=>{
+ e.preventDefault()
+ const partner=partners.find(p=>p.code===input.value)
+ if(!partner){
+ error.textContent=input.value.length===5?'Code not found. Check it and try again.':'Enter all five digits.'
+ input.select()
+ return
+ }
+ input.value=''
+ draw()
+ location.hash='partner/'+partner.id
+}
+function route(){
+ const match=partners.find(p=>location.hash==='#partner/'+p.id)
+ form.hidden=!!match
+ profile.hidden=!match
+ if(match){
+ profile.querySelector('h2').textContent=match.name
+ const names=match.name.split(' ')
+ document.querySelector('#avatar').textContent=names[0][0]+names.at(-1)[0]
+ document.querySelector('#identifier').textContent='Partner ID: '+match.partner
+ document.querySelector('#role').textContent=match.role
+ const chat=document.querySelector('#chat'), mail=document.querySelector('#mail')
+ chat.href=match.whatsapp || 'https://wa.me/'+match.phone
+ chat.textContent='Contact '+(match.id==='hbee-digitals'?match.name:names[0])+' on WhatsApp'
+ mail.href='mailto:'+match.email
+ mail.textContent='Email '+match.name
+ document.getElementById('score').textContent=match.sampleScore+'%'
+ for(const key of ['portfolio','instagram']){
+   const link=document.getElementById(key)
+   link.hidden=!match[key]
+   if(match[key]) link.href=match[key]
+   else link.removeAttribute('href')
+ }
+ }
+}
+window.onhashchange=route
+draw()
+route()
+</script>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Store assessment · Private worksheet</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eff5f1;color:#14221f;font:15px/1.5 Inter,sans-serif}
+main{width:min(92%,780px);margin:30px auto 70px}
+header,form{padding:clamp(20px,4vw,40px)}
+header{background:linear-gradient(120deg,#12231f,#334361);color:white;margin-top:20px;border-radius:24px 24px 0 0}
+small{color:#cff28a;text-transform:uppercase;letter-spacing:.08em}
+h1{font-size:clamp(32px,5vw,46px);letter-spacing:-.05em;margin:6px 0;font-weight:500}
+p{margin:0;max-width:62ch}
+form{background:white;border-radius:0 0 24px 24px}
+h2{font-size:22px;letter-spacing:-.03em;margin:0 0 20px}
+section+section{border-top:1px solid #dae4df;padding-top:28px;margin-top:30px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+label{font-weight:500}
+input,select,textarea{display:block;width:100%;min-width:0;margin-top:7px;font:400 16px Inter,sans-serif;color:inherit;background:white;border:1px solid #a3b6af;border-radius:10px;padding:12px}
+textarea{resize:vertical}
+.wide{grid-column:1/-1}
+button{cursor:pointer;border:0;border-radius:30px;padding:13px 22px;font:500 15px Inter,sans-serif;background:#15392f;color:white;margin:14px 0 12px}
+.actions{margin-top:28px}
+@media(max-width:610px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<small>Independent worksheet · Private to this device</small>
+<h1>Store assessment</h1>
+<p>This worksheet is independent of Shopify. Nothing is submitted to Shopify or a program team.</p>
+</header>
+<form autocomplete="off" spellcheck="false">
+<section>
+<h2>01 &nbsp; Your business</h2>
+<div class="grid">
+<label>Store owner’s name (optional)<input name="Owner" maxlength="120"></label>
+<label>Business name<input name="Business" required maxlength="150" pattern=".*\S.*"></label>
+<label>City and country<input name="Location" required></label>
+<label>Public store URL<input name="Store URL" inputmode="url" required></label>
+<label class="wide">How long have you used Shopify?
+<select required name="Time on Shopify"><option value="">Select a range</option><option>Preparing to launch</option><option>Under 3 months</option><option>3–5 months</option><option>6–11 months</option><option>1–2 years</option><option>3–5 years</option><option>Over 5 years</option></select></label>
+</div>
+</section>
+<section>
+<h2>02 &nbsp; Sales and traffic</h2>
+<div class="grid">
+<label>Total orders since launch<input type="number" min="0" required name="Lifetime orders"></label>
+<label>Store sessions in the last 30 days<input type="number" min="0" name="Monthly sessions"></label>
+<label>Orders in the last 30 days<input type="number" min="0" name="Monthly orders"></label>
+<label>Main traffic source<select name="Main traffic source" required><option value="">Select a source</option><option>Organic search</option><option>Organic social media</option><option>Paid ads</option><option>Email or SMS</option><option>Direct visits</option><option>Referrals or affiliates</option><option>Other</option><option>No traffic yet</option><option>Unsure</option></select></label>
+<label class="wide">Traffic compared with the previous 30 days<select name="Traffic trend"><option value="">Select a trend</option><option>Unsure</option><option>Increasing</option><option>About the same</option><option>Decreasing</option><option>New store</option></select></label>
+</div>
+</section>
+<section>
+<h2>03 &nbsp; Marketing and expert support</h2>
+<div class="grid">
+<label>Have you tried marketing?<select name="Marketing history" required><option value="">Choose one</option><option>Yes, currently</option><option>Yes, previously</option><option>No</option></select></label>
+<label>Have you worked with an expert?<select name="Expert support" required><option value="">Choose one</option><option>Yes, currently</option><option>Yes, previously</option><option>No</option></select></label>
+<label class="wide">What have you tried and what happened? (optional)<textarea name="Results" rows="4"></textarea></label>
+</div>
+</section>
+<section>
+<h2>04 &nbsp; Support and goals</h2>
+<div class="grid">
+<label class="wide">What kind of support would help you most right now?<textarea name="Support needed" rows="3" required></textarea></label>
+<label class="wide">What do you want to achieve with your Shopify store over the next 6–12 months?<textarea name="Shopify goals" rows="3" required></textarea></label>
+<label class="wide">How will you measure progress? (optional)<textarea name="Progress measures" rows="2"></textarea></label>
+</div>
+</section>
+<div class="actions">
+<p>Check your answers before continuing. The next page asks for your five-digit invite code. Your answers won’t be saved or sent.</p>
+<button type="submit">Review my application</button></div>
+</form>
+</main>
+<script>
+const form=document.querySelector('form'), store=form.elements['Store URL']
+store.oninput=()=>store.setCustomValidity('')
+form.onsubmit=e=>{
+ e.preventDefault()
+ let url=store.value.trim()
+ try{
+  const parsed=new URL(url.includes('://')?url:'https://'+url)
+  if(!['https:','http:'].includes(parsed.protocol)||!parsed.hostname.includes('.')||parsed.username||parsed.password||parsed.search||parsed.hash)throw Error()
+ }catch{
+  store.setCustomValidity('Enter a public store address like example.com without tracking or login details.')
+  store.reportValidity()
+  return
+ }
+ window.location.href='./invite.pp.html'
+}
+</script>
+</body>
+</html>
